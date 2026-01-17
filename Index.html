@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест: Эпоха Петра Великого — Выбор пути</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a2342 0%, #1a2b3c 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(26, 35, 46, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            border: 3px solid #8B4513;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #8B4513;
+        }
+        
+        h1 {
+            color: #ffd700;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.8);
+        }
+        
+        h2 {
+            color: #ffa500;
+            margin: 15px 0 10px;
+            padding-left: 12px;
+            border-left: 4px solid #8B4513;
+            font-size: 1.5rem;
+        }
+        
+        h3 {
+            color: #ffcc00;
+            margin: 12px 0 8px;
+            font-size: 1.2rem;
+        }
+        
+        .subtitle {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(40, 50, 60, 0.9);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #555;
+        }
+        
+        .score-box, .path-box {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .score-value, .path-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .score-value {
+            color: #ffd700;
+        }
+        
+        .path-reformer .path-name {
+            color: #4CAF50;
+        }
+        
+        .path-traditional .path-name {
+            color: #ff6b6b;
+        }
+        
+        #game-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-height: 350px;
+        }
+        
+        .location-card {
+            background: rgba(40, 50, 60, 0.9);
+            border-radius: 10px;
+            padding: 18px;
+            border: 2px solid #555;
+            transition: transform 0.3s;
+        }
+        
+        .location-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .location-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .location-content {
+            margin-bottom: 15px;
+        }
+        
+        /* Цифровая клавиатура для ввода шифра */
+        .cipher-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .cipher-display {
+            font-size: 2.2rem;
+            letter-spacing: 6px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            margin: 15px auto;
+            width: 280px;
+            border: 3px solid #8B4513;
+            color: #ffd700;
+            font-family: monospace;
+        }
+        
+        .cipher-hint {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        
+        .keypad-btn {
+            background: linear-gradient(to bottom, #555, #333);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.3rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+        }
+        
+        .keypad-btn:hover {
+            background: linear-gradient(to bottom, #666, #444);
+            transform: translateY(-2px);
+        }
+        
+        .keypad-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .keypad-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .control-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .control-btn:hover {
+            background: #A0522D;
+        }
+        
+        /* Вопросы и варианты ответов */
+        .question-box {
+            background: rgba(60, 50, 40, 0.9);
+            border-radius: 8px;
+            padding: 18px;
+            margin: 15px 0;
+            border-left: 4px solid #ffa500;
+        }
+        
+        .choices {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .choice-btn {
+            background: linear-gradient(to right, #8B4513, #A0522D);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.3s;
+            border: 2px solid #D2691E;
+        }
+        
+        .choice-btn:hover {
+            background: linear-gradient(to right, #A0522D, #CD853F);
+            transform: translateX(4px);
+        }
+        
+        /* Обратная связь */
+        .feedback-box {
+            text-align: center;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            animation: fadeIn 0.5s;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .correct-feedback {
+            background: rgba(0, 100, 0, 0.4);
+            color: #90EE90;
+            border: 2px solid #4CAF50;
+        }
+        
+        .incorrect-feedback {
+            background: rgba(100, 0, 0, 0.4);
+            color: #FFA07A;
+            border: 2px solid #ff6b6b;
+        }
+        
+        .next-btn-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .next-btn {
+            background: linear-gradient(to right, #4682B4, #5F9EA0);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .next-btn:hover {
+            background: linear-gradient(to right, #5F9EA0, #6CA6CD);
+            transform: scale(1.03);
+        }
+        
+        /* Итоговое окно */
+        .results-container {
+            text-align: center;
+            padding: 25px;
+            background: rgba(30, 40, 50, 0.95);
+            border-radius: 12px;
+            border: 3px solid #ffd700;
+            margin: 15px 0;
+        }
+        
+        .results-title {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .results-score {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .results-percentage {
+            font-size: 1.8rem;
+            color: #ffa500;
+            margin: 12px 0;
+        }
+        
+        .results-comment {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            line-height: 1.6;
+            animation: fadeIn 1s;
+        }
+        
+        .historical-summary {
+            background: rgba(40, 50, 60, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #8B4513;
+            text-align: left;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        
+        .certificate-container {
+            background: linear-gradient(to bottom, #f5e6ca, #e8d4b2);
+            color: #000;
+            padding: 20px;
+            border-radius: 12px;
+            border: 4px solid #8B4513;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .certificate-title {
+            color: #8B0000;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .certificate-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+        
+        .certificate-score {
+            font-size: 1.5rem;
+            color: #2E8B57;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .certificate-percentage {
+            font-size: 1.3rem;
+            color: #FF8C00;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .certificate-details {
+            font-size: 0.9rem;
+            color: #555;
+            margin: 8px 0;
+            text-align: left;
+            padding-left: 20px;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(to right, #8B4513, #A0522D);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 25px;
+            transition: all 0.3s;
+        }
+        
+        .restart-btn:hover {
+            background: linear-gradient(to right, #A0522D, #CD853F);
+            transform: scale(1.03);
+        }
+        
+        .save-certificate-btn {
+            background: linear-gradient(to right, #2E8B57, #3CB371);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 8px;
+            transition: all 0.3s;
+        }
+        
+        .save-certificate-btn:hover {
+            background: linear-gradient(to right, #3CB371, #4CAF50);
+        }
+        
+        .historical-note {
+            background: rgba(30, 60, 80, 0.8);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 12px 0;
+            font-style: italic;
+            font-size: 0.95rem;
+            border-left: 4px solid #4682B4;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .penalty-badge {
+            background: #ff4444;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 2px solid #444;
+        }
+        
+        /* Компактные модальные элементы */
+        .compact-modal {
+            max-width: 95%;
+            margin: 10px auto;
+            padding: 15px;
+        }
+        
+        .compact-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 8px 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            border-radius: 5px;
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 650px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .cipher-display {
+                font-size: 1.8rem;
+                width: 240px;
+                letter-spacing: 4px;
+            }
+            
+            .keypad {
+                max-width: 240px;
+            }
+            
+            .keypad-btn {
+                padding: 12px;
+                font-size: 1.1rem;
+            }
+            
+            .game-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .certificate-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚓ Эпоха Петра Великого — Выбор пути</h1>
+            <p class="subtitle">Начало XVIII века. Россия на пороге великих преобразований. Выбери путь — реформатор или традиционалист?</p>
+        </header>
+        
+        <div class="game-info">
+            <div class="score-box">
+                <div>Ваши очки:</div>
+                <div class="score-value" id="score-value">0</div>
+            </div>
+            <div class="path-box" id="path-box">
+                <div>Ваш путь:</div>
+                <div class="path-name" id="path-name">Не выбран</div>
+            </div>
+        </div>
+        
+        <div id="game-area">
+            <!-- Контент игры будет загружен здесь -->
+        </div>
+        
+        <div class="next-btn-container">
+            <button class="next-btn" id="next-btn" style="display: none;">➡️ Следующий вопрос</button>
+        </div>
+        
+        <footer>
+            <p>Повторительно-обобщающая игра по истории России для 8 класса</p>
+            <p>Тема: Россия в эпоху преобразований Петра I</p>
+        </footer>
+    </div>
+
+    <script>
+        // ================== КОНСТАНТЫ И ДАННЫЕ ==================
+        const CIPHERS = [
+            { year: "1700", event: "Начало Северной войны" },
+            { year: "1703", event: "Основание Санкт-Петербурга" },
+            { year: "1709", event: "Полтавская битва" },
+            { year: "1714", event: "Указ о единонаследии" },
+            { year: "1721", event: "Окончание Северной войны, провозглашение империи" },
+            { year: "1722", event: "Введение Табели о рангах" },
+            { year: "1695", event: "Первый Азовский поход" },
+            { year: "1697", event: "Начало Великого посольства" }
+        ];
+
+        // База сложных вопросов для пути Реформатора (20 вопросов, 10 баллов)
+        const REFORMER_QUESTIONS = [
+            {
+                question: "В 1722 году был введён Генерал-прокурор. В чём заключалась его главная функция?",
+                options: [
+                    "Возглавлять Военную коллегию",
+                    "Быть «оком государевым» и надзирать за Сенатом",
+                    "Управлять императорским двором",
+                    "Ведать рекрутскими наборами"
+                ],
+                correct: 1,
+                comment: "Правильно! Генерал-прокурор был «оком государевым» и надзирал за работой Сената."
+            },
+            {
+                question: "Что стало главной особенностью промышленного развития при Петре I?",
+                options: [
+                    "Полный отказ от иностранных специалистов",
+                    "Ведущая роль государства в создании мануфактур",
+                    "Преобладание мелкого ремесленного производства",
+                    "Свободный рынок рабочей силы"
+                ],
+                correct: 1,
+                comment: "Верно! Государство играло ведущую роль в создании мануфактур, особенно в металлургии и судостроении."
+            },
+            {
+                question: "Кто, согласно Указу о единонаследии 1714 года, должен был наследовать всё недвижимое имение?",
+                options: [
+                    "Все сыновья поровну",
+                    "Старший сын",
+                    "Младший сын",
+                    "Государь, для перераспределения"
+                ],
+                correct: 1,
+                comment: "Правильно! Указ закреплял поместье за старшим сыном, чтобы предотвратить дробление земель."
+            },
+            {
+                question: "Какие ТРИ положения характеризуют государственные реформы Петра I?",
+                options: [
+                    "Создание Боярской думы как высшего совещательного органа",
+                    "Введение подушной подати как основного налога",
+                    "Замена приказов системой коллегий",
+                    "Принятие «Табели о рангах»",
+                    "Закрепление принципа местничества"
+                ],
+                correct: "1,2,3",
+                comment: "Верно! Ключевые реформы: подушная подать (1718), коллегии (1717-1721), Табель о рангах (1722)."
+            },
+            {
+                question: "Какие ТРИ категории населения несли основные тяготы петровских преобразований?",
+                options: [
+                    "Посессионные крестьяне",
+                    "Дворяне, обязанные пожизненной службой",
+                    "Приписные государственные крестьяне",
+                    "Члены Святейшего Синода",
+                    "Купцы первой гильдии"
+                ],
+                correct: "0,1,2",
+                comment: "Правильно! Основное бремя легло на крестьян (посессионных и приписных) и дворян с пожизненной службой."
+            },
+            {
+                question: "Установите соответствие: Феофан Прокопович - ...",
+                options: [
+                    "Генералиссимус, сподвижник Петра, командующий в Полтавской битве",
+                    "Швейцарец, один из руководителей Великого посольства",
+                    "Автор «Духовного регламента», идеолог церковной реформы",
+                    "Составитель первой в России карты звёздного неба, учёный"
+                ],
+                correct: 2,
+                comment: "Верно! Феофан Прокопович был идеологом церковной реформы и автором «Духовного регламента»."
+            },
+            {
+                question: "Расположите события в хронологическом порядке:",
+                options: [
+                    "Начало Великого посольства",
+                    "Полтавская битва",
+                    "Восстание Кондратия Булавина",
+                    "Заключение Ништадтского мира"
+                ],
+                correct: "0,2,1,3",
+                comment: "Правильно! Посольство (1697), Булавин (1707-1709), Полтава (1709), Ништадт (1721)."
+            },
+            {
+                question: "Что такое «ассамблеи», введённые Петром I в 1718 году?",
+                options: [
+                    "Народные собрания для обсуждения законов",
+                    "Собрания-балы для светского общения с участием женщин",
+                    "Заседания Сената",
+                    "Съезды иностранных купцов"
+                ],
+                correct: 1,
+                comment: "Верно! Ассамблеи — это собрания-балы, вводившие новые формы светского общения."
+            },
+            {
+                question: "Найдите две ошибки в тексте: 'Полтавская битва (1708 г.) позволила Петру I сосредоточиться на войне с Турцией, и в 1711 году он заключил выгодный Прутский договор, сохранив Азов.'",
+                options: [
+                    "Полтава была в 1709 году, Прутский договор был невыгодным",
+                    "Полтава была в 1707 году, Азов был потерян",
+                    "После Полтавы Россия воевала со Швецией, Азов вернули Турции",
+                    "Ошибок в тексте нет"
+                ],
+                correct: 0,
+                comment: "Правильно! Полтава — 1709 г., Прутский договор был невыгоден: Россия вернула Турции Азов."
+            },
+            {
+                question: "Какой орган заменил упразднённую Петром I патриаршую власть?",
+                options: [
+                    "Монастырский приказ",
+                    "Святейший Синод",
+                    "Консистория",
+                    "Коллегия духовных дел"
+                ],
+                correct: 1,
+                comment: "Верно! Святейший Синод (1721) стал высшим органом церковного управления вместо патриарха."
+            },
+            {
+                question: "Кто возглавил восстание на Дону в 1707-1709 гг.?",
+                options: [
+                    "Иван Болотников",
+                    "Емельян Пугачёв",
+                    "Кондратий Булавин",
+                    "Степан Разин"
+                ],
+                correct: 2,
+                comment: "Правильно! Кондратий Булавин возглавил казачье восстание против царских властей."
+            },
+            {
+                question: "Что такое «посессионные крестьяне»?",
+                options: [
+                    "Крестьяне, приписанные к государственным заводам",
+                    "Крестьяне, купленные к мануфактуре и навсегда прикреплённые к ней",
+                    "Крестьяне, бежавшие на окраины",
+                    "Крестьяне, освобождённые от крепостной зависимости"
+                ],
+                correct: 1,
+                comment: "Верно! Посессионные крестьяне были куплены владельцем мануфактуры и прикреплены к предприятию."
+            },
+            {
+                question: "Что давало получение чина 8-го класса по Табели о рангах?",
+                options: [
+                    "Личное дворянство",
+                    "Потомственное дворянство",
+                    "Освобождение от телесных наказаний",
+                    "Пожизненную пенсию"
+                ],
+                correct: 1,
+                comment: "Правильно! Чин 8-го класса давал потомственное дворянство (для военных — с 1722 г., для гражданских — с 1845 г.)."
+            },
+            {
+                question: "Какой указ ввёл двойное налогообложение для старообрядцев?",
+                options: [
+                    "Указ 1705 г. о брадобритии",
+                    "Указ 1716 г. о податях с раскольников",
+                    "«Духовный регламент» 1721 г.",
+                    "Указ 1722 г. о престолонаследии"
+                ],
+                correct: 1,
+                comment: "Верно! Указ 1716 года устанавливал двойную подушную подать для старообрядцев."
+            },
+            {
+                question: "Кто был автором учебника «Арифметика» (1703 г.)?",
+                options: [
+                    "Андрей Нартов",
+                    "Яков Брюс",
+                    "Леонтий Магницкий",
+                    "Феофан Прокопович"
+                ],
+                correct: 2,
+                comment: "Правильно! Леонтий Магницкий создал знаменитый учебник «Арифметика»."
+            },
+            {
+                question: "Какие ТРИ мероприятия проводились для обеспечения армии в ходе Северной войны?",
+                options: [
+                    "Создание крупных металлургических заводов на Урале",
+                    "Введение рекрутской повинности",
+                    "Раздача казённых мануфактур в частные руки",
+                    "Отмена внутренних таможенных пошлин",
+                    "Запрет на экспорт железа и меди"
+                ],
+                correct: "0,1,2",
+                comment: "Верно! Для армии создавались заводы, вводилась рекрутчина, мануфактуры передавались частникам."
+            },
+            {
+                question: "Какие ТРИ категории населения были освобождены от подушной подати?",
+                options: [
+                    "Дворяне",
+                    "Духовенство чёрное (монахи)",
+                    "Государственные крестьяне",
+                    "Купцы",
+                    "Городские ремесленники"
+                ],
+                correct: "0,1,3",
+                comment: "Правильно! От подати были освобождены дворяне, духовенство и купцы (но они платили другие налоги)."
+            },
+            {
+                question: "Каково главное значение Ништадтского мирного договора 1721 года?",
+                options: [
+                    "Россия получила выход к Чёрному морю",
+                    "Швеция признала присоединение к России Прибалтики",
+                    "Была ликвидирована Речь Посполитая",
+                    "Россия вошла в состав Священной лиги"
+                ],
+                correct: 1,
+                comment: "Верно! Ништадтский мир закрепил за Россией Прибалтику и выход к Балтийскому морю."
+            },
+            {
+                question: "Что было высшим правительственным учреждением по реформе 1711 года?",
+                options: [
+                    "Боярская дума",
+                    "Верховный тайный совет",
+                    "Кабинет министров",
+                    "Правительствующий Сенат"
+                ],
+                correct: 3,
+                comment: "Правильно! Сенат (1711) стал высшим органом управления при отсутствии царя."
+            },
+            {
+                question: "Какое из культурных нововведений Петра I произошло раньше других?",
+                options: [
+                    "Указ об учреждении Академии наук (1724)",
+                    "Введение гражданского шрифта (1708)",
+                    "Издание первой печатной газеты «Ведомости» (1703)",
+                    "Основание Кунсткамеры (1714)"
+                ],
+                correct: 2,
+                comment: "Верно! Первая газета «Ведомости» начала выходить в 1703 году."
+            }
+        ];
+
+        // База лёгких вопросов для пути Традиционалиста (20 вопросов, 5 баллов)
+        const TRADITIONAL_QUESTIONS = [
+            {
+                question: "В каком году Пётр I совершил первый Азовский поход?",
+                options: ["1689", "1695", "1697", "1700"],
+                correct: 1,
+                comment: "Правильно! Первый Азовский поход был в 1695 году."
+            },
+            {
+                question: "Какое сражение Северной войны произошло раньше других?",
+                options: [
+                    "Битва при Лесной (1708)",
+                    "Гангутское сражение (1714)",
+                    "Полтавская битва (1709)",
+                    "Сражение под Нарвой (1700)"
+                ],
+                correct: 3,
+                comment: "Верно! Нарва (1700) — первое крупное сражение Северной войны."
+            },
+            {
+                question: "Кто такой Александр Меншиков?",
+                options: [
+                    "Генералиссимус, сподвижник Петра",
+                    "Автор церковной реформы",
+                    "Учёный, составитель карт",
+                    "Руководитель Великого посольства"
+                ],
+                correct: 0,
+                comment: "Правильно! Меншиков — генералиссимус, ближайший сподвижник Петра I."
+            },
+            {
+                question: "Кто такой Франц Лефорт?",
+                options: [
+                    "Генералиссимус русской армии",
+                    "Швейцарец, участник Великого посольства",
+                    "Учёный-астроном",
+                    "Церковный реформатор"
+                ],
+                correct: 1,
+                comment: "Верно! Лефорт — швейцарец, один из руководителей Великого посольства."
+            },
+            {
+                question: "Кто такой Яков Брюс?",
+                options: [
+                    "Полководец, герой Полтавы",
+                    "Дипломат, участник посольства",
+                    "Учёный, составитель карты звёздного неба",
+                    "Церковный деятель"
+                ],
+                correct: 2,
+                comment: "Правильно! Яков Брюс — учёный, астроном, составитель карты звёздного неба."
+            },
+            {
+                question: "Что такое «рекрутские наборы»?",
+                options: [
+                    "Сбор налогов с крестьян",
+                    "Набор солдат в регулярную армию",
+                    "Отбор учеников в школы",
+                    "Набор рабочих на заводы"
+                ],
+                correct: 1,
+                comment: "Верно! Рекрутские наборы — способ комплектования армии из податных сословий."
+            },
+            {
+                question: "Что такое «меркантилизм» в политике Петра I?",
+                options: [
+                    "Поощрение импорта иностранных товаров",
+                    "Поддержка экспорта и ограничение импорта",
+                    "Свободная торговля без ограничений",
+                    "Отказ от торговли с Европой"
+                ],
+                correct: 1,
+                comment: "Правильно! Меркантилизм — политика поддержки отечественного производства и экспорта."
+            },
+            {
+                question: "Что такое «Табель о рангах»?",
+                options: [
+                    "Закон о наследовании поместий",
+                    "Документ о церковном управлении",
+                    "Закон о порядке прохождения службы",
+                    "Указ о строительстве флота"
+                ],
+                correct: 2,
+                comment: "Верно! Табель о рангах (1722) определял порядок прохождения службы чиновниками и военными."
+            },
+            {
+                question: "Какая была основная цель Великого посольства 1697-1698 гг.?",
+                options: [
+                    "Найти союзников для войны с Османской империей",
+                    "Нанять специалистов для строительства Петербурга",
+                    "Заключить мир со Швецией",
+                    "Изучить систему управления в Англии"
+                ],
+                correct: 0,
+                comment: "Правильно! Главная цель — найти союзников против Турции."
+            },
+            {
+                question: "Что стало одной из причин Астраханского восстания 1705-1706 гг.?",
+                options: [
+                    "Насильственный набор в рекруты",
+                    "Насильственное бритьё бород и обрезание платья",
+                    "Запрет на рыбную ловлю",
+                    "Передача монастырских земель дворянам"
+                ],
+                correct: 1,
+                comment: "Верно! Восстание вызвало насильственное введение европейских обычаев."
+            },
+            {
+                question: "Как назывались собрания-балы с участием женщин, введённые Петром I?",
+                options: ["Ассамблеи", "Сеймы", "Соборы", "Синклиты"],
+                correct: 0,
+                comment: "Правильно! Ассамблеи — светские собрания для общения."
+            },
+            {
+                question: "Кто руководил восстанием 1707-1709 гг.?",
+                options: ["Болотников", "Пугачёв", "Булавин", "Разин"],
+                correct: 2,
+                comment: "Верно! Кондратий Булавин возглавил казачье восстание."
+            },
+            {
+                question: "В каком году была Полтавская битва?",
+                options: ["1700", "1705", "1709", "1714"],
+                correct: 2,
+                comment: "Правильно! Полтавская битва — 27 июня 1709 года."
+            },
+            {
+                question: "Какой город был основан в 1703 году?",
+                options: ["Москва", "Новгород", "Санкт-Петербург", "Азов"],
+                correct: 2,
+                comment: "Верно! Санкт-Петербург основан 16 мая 1703 года."
+            },
+            {
+                question: "С кем Россия воевала в Северной войне?",
+                options: ["Турцией", "Швецией", "Польшей", "Францией"],
+                correct: 1,
+                comment: "Правильно! Северная война (1700-1721) велась со Швецией."
+            },
+            {
+                question: "Какой титул получил Пётр I в 1721 году?",
+                options: ["Царь", "Король", "Император", "Князь"],
+                correct: 2,
+                comment: "Верно! После победы в Северной войне Пётр стал императором."
+            },
+            {
+                question: "Что такое «коллегии»?",
+                options: [
+                    "Церковные соборы",
+                    "Органы центрального управления",
+                    "Учёные общества",
+                    "Военные советы"
+                ],
+                correct: 1,
+                comment: "Правильно! Коллегии заменили приказы как органы управления."
+            },
+            {
+                question: "Что такое «подушная подать»?",
+                options: [
+                    "Налог с земли",
+                    "Налог с каждой души мужского пола",
+                    "Налог с торговли",
+                    "Налог с рекрутов"
+                ],
+                correct: 1,
+                comment: "Верно! Подушная подать — налог с каждой мужской души."
+            },
+            {
+                question: "Какой орган управления церковью создал Пётр I?",
+                options: ["Патриархия", "Синод", "Коллегия", "Приказ"],
+                correct: 1,
+                comment: "Правильно! Святейший Синод создан в 1721 году."
+            },
+            {
+                question: "Какой мирный договор завершил Северную войну?",
+                options: ["Прутский", "Ништадтский", "Столбовский", "Андрусовский"],
+                correct: 1,
+                comment: "Верно! Ништадтский мир 1721 года завершил Северную войну."
+            }
+        ];
+
+        // ================== СОСТОЯНИЕ ИГРЫ ==================
+        let gameState = {
+            currentPhase: "cipher", // cipher, question, feedback, results
+            currentPath: null, // "reformer" или "traditional"
+            currentCipher: null,
+            currentQuestionIndex: 0,
+            score: 0,
+            correctAnswers: 0,
+            totalQuestions: 0,
+            traditionalCorrect: 0, // для перехода из традиционалистов в реформаторы
+            questionsPool: [],
+            gameCompleted: false,
+            playerName: "Участник",
+            baseQuestions: 10, // Базовое количество вопросов
+            penaltyQuestions: 0, // Количество штрафных вопросов
+            totalQuestionsToAnswer: 10, // Всего вопросов к ответу
+            gotPenaltyFromCipher: false, // Получил ли штраф за неправильный шифр
+            originalQuestionsPoolSize: 0 // Оригинальный размер пула вопросов
+        };
+
+        // ================== ЭЛЕМЕНТЫ ДОМА ==================
+        const gameArea = document.getElementById('game-area');
+        const scoreValue = document.getElementById('score-value');
+        const pathName = document.getElementById('path-name');
+        const pathBox = document.getElementById('path-box');
+        const nextBtn = document.getElementById('next-btn');
+
+        // ================== ИНИЦИАЛИЗАЦИЯ ==================
+        function initGame() {
+            // Загружаем сохранённую игру
+            const saved = localStorage.getItem("peterEraGame");
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                // Проверяем, не завершена ли игра
+                if (!parsed.gameCompleted) {
+                    gameState = parsed;
+                    updateUI();
+                    if (gameState.currentPhase === "question") {
+                        showQuestion();
+                    } else if (gameState.currentPhase === "feedback") {
+                        showQuestion(); // Возвращаем к вопросу
+                    } else if (gameState.currentPhase === "cipher") {
+                        showCipherScreen();
+                    } else if (gameState.currentPhase === "results") {
+                        showResults();
+                    }
+                    return;
+                }
+            }
+            
+            // Новая игра
+            resetGame();
+            showCipherScreen();
+        }
+
+        function resetGame() {
+            const playerName = prompt("Введите ваше имя для сертификата:", "Участник") || "Участник";
+            
+            gameState = {
+                currentPhase: "cipher",
+                currentPath: null,
+                currentCipher: null,
+                currentQuestionIndex: 0,
+                score: 0,
+                correctAnswers: 0,
+                totalQuestions: 0,
+                traditionalCorrect: 0,
+                questionsPool: [],
+                gameCompleted: false,
+                playerName: playerName,
+                baseQuestions: 10,
+                penaltyQuestions: 0,
+                totalQuestionsToAnswer: 10,
+                gotPenaltyFromCipher: false,
+                originalQuestionsPoolSize: 0
+            };
+            updateUI();
+            nextBtn.style.display = 'none';
+        }
+
+        function updateUI() {
+            scoreValue.textContent = gameState.score;
+            
+            if (gameState.currentPath === "reformer") {
+                pathName.textContent = "Реформатор";
+                pathBox.className = "path-box path-reformer";
+            } else if (gameState.currentPath === "traditional") {
+                pathName.textContent = "Традиционалист";
+                pathBox.className = "path-box path-traditional";
+            } else {
+                pathName.textContent = "Не выбран";
+                pathBox.className = "path-box";
+            }
+        }
+
+        // ================== ЭКРАН ШИФРА ==================
+        function showCipherScreen() {
+            gameState.currentPhase = "cipher";
+            
+            // Выбираем случайный шифр
+            const cipherIndex = Math.floor(Math.random() * CIPHERS.length);
+            gameState.currentCipher = CIPHERS[cipherIndex];
+            
+            let input = "";
+            
+            const html = `
+                <div class="location-card compact-modal">
+                    <div class="location-icon">🗝️</div>
+                    <h2>Вход в игру: Код петровской эпохи</h2>
+                    <div class="location-content">
+                        <p class="compact-text">Начало XVIII века. Чтобы присоединиться к реформаторам Петра, назови год ключевого события его эпохи.</p>
+                        <div class="historical-note compact-text">
+                            <strong>Подсказка:</strong> ${gameState.currentCipher.event}
+                        </div>
+                        
+                        <div class="cipher-container">
+                            <h3>Введите год события:</h3>
+                            <div class="cipher-display" id="cipher-display">${input.padEnd(4, '_')}</div>
+                            <p class="cipher-hint">Используйте цифровую клавиатуру ниже</p>
+                            
+                            <div class="keypad">
+                                <button class="keypad-btn" onclick="addCipherDigit(1)">1</button>
+                                <button class="keypad-btn" onclick="addCipherDigit(2)">2</button>
+                                <button class="keypad-btn" onclick="addCipherDigit(3)">3</button>
+                                <button class="keypad-btn" onclick="addCipherDigit(4)">4</button>
+                                <button class="keypad-btn" onclick="addCipherDigit(5)">5</button>
+                                <button class="keypad-btn" onclick="addCipherDigit(6)">6</button>
+                                <button class="keypad-btn" onclick="addCipherDigit(7)">7</button>
+                                <button class="keypad-btn" onclick="addCipherDigit(8)">8</button>
+                                <button class="keypad-btn" onclick="addCipherDigit(9)">9</button>
+                            </div>
+                            
+                            <div class="keypad-controls">
+                                <button class="control-btn" onclick="addCipherDigit(0)">0</button>
+                                <button class="control-btn" onclick="clearCipher()">Очистить</button>
+                                <button class="control-btn" onclick="submitCipher()">Подтвердить</button>
+                            </div>
+                        </div>
+                        
+                        <div class="historical-note compact-text">
+                            <strong>Правила игры:</strong><br>
+                            • Правильный шифр → путь Реформатора (+20 баллов, 10 баллов за вопрос)<br>
+                            • Неправильный шифр → путь Традиционалиста (5 баллов за вопрос)<br>
+                            • <strong>КАЖДЫЙ неправильный ответ добавляет +1 дополнительный вопрос!</strong><br>
+                            • У традиционалистов: 3 правильных ответа → переход к реформаторам<br>
+                            • У реформаторов: 2 ошибки подряд → переход к традиционалистам
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            gameArea.innerHTML = html;
+            nextBtn.style.display = 'none';
+            updateUI();
+        }
+
+        let cipherInput = "";
+        
+        window.addCipherDigit = function(digit) {
+            if (cipherInput.length < 4) {
+                cipherInput += digit;
+                document.getElementById('cipher-display').textContent = cipherInput.padEnd(4, '_');
+            }
+        };
+        
+        window.clearCipher = function() {
+            cipherInput = "";
+            document.getElementById('cipher-display').textContent = "____";
+        };
+        
+        window.submitCipher = function() {
+            if (cipherInput.length !== 4) {
+                alert("Введите 4 цифры!");
+                return;
+            }
+            
+            const isCorrect = cipherInput === gameState.currentCipher.year;
+            
+            if (isCorrect) {
+                // Попадаем на путь Реформатора
+                gameState.currentPath = "reformer";
+                gameState.score += 20; // Бонус за правильный шифр
+                gameState.questionsPool = [...REFORMER_QUESTIONS];
+                gameState.originalQuestionsPoolSize = gameState.questionsPool.length;
+                shuffleArray(gameState.questionsPool);
+                gameState.currentQuestionIndex = 0;
+                gameState.penaltyQuestions = 0;
+                gameState.totalQuestionsToAnswer = gameState.baseQuestions;
+                gameState.gotPenaltyFromCipher = false;
+                
+                showFeedback(
+                    "✅ Шифр верен!",
+                    `<div class="compact-text">Правильно! ${gameState.currentCipher.year} год — ${gameState.currentCipher.event}.</div>
+                    <div class="compact-text"><strong>Вы выбираете путь Реформатора!</strong></div>
+                    <div class="compact-text">Получено: <strong>+20 баллов</strong></div>
+                    <div class="compact-text">Теперь каждый правильный ответ принесёт <strong>10 баллов</strong>.</div>
+                    <div class="compact-text">Будьте осторожны: <strong>2 ошибки подряд</strong> — и вы перейдёте к традиционалистам!</div>
+                    <div class="compact-text"><strong>Внимание:</strong> Каждый неправильный ответ добавляет +1 дополнительный вопрос!</div>`,
+                    "correct-feedback",
+                    () => {
+                        gameState.currentPhase = "question";
+                        showQuestion();
+                    }
+                );
+            } else {
+                // Попадаем на путь Традиционалиста
+                gameState.currentPath = "traditional";
+                gameState.questionsPool = [...TRADITIONAL_QUESTIONS];
+                gameState.originalQuestionsPoolSize = gameState.questionsPool.length;
+                shuffleArray(gameState.questionsPool);
+                gameState.currentQuestionIndex = 0;
+                gameState.traditionalCorrect = 0;
+                gameState.penaltyQuestions = 1; // Штраф за неправильный шифр
+                gameState.totalQuestionsToAnswer = gameState.baseQuestions + gameState.penaltyQuestions;
+                gameState.gotPenaltyFromCipher = true;
+                
+                showFeedback(
+                    "❌ Шифр неверен!",
+                    `<div class="compact-text">Вы ошиблись! Правильный ответ: ${gameState.currentCipher.year} год.</div>
+                    <div class="compact-text"><strong>Вы выбираете путь Традиционалиста!</strong></div>
+                    <div class="compact-text">За ошибку в шифре вы получаете <strong>+1 дополнительный вопрос</strong>.</div>
+                    <div class="compact-text">Теперь вам предстоит ответить на <strong>${gameState.totalQuestionsToAnswer} вопросов</strong>.</div>
+                    <div class="compact-text">Каждый правильный ответ — <strong>5 баллов</strong>.</div>
+                    <div class="compact-text"><strong>3 правильных ответа подряд</strong> — и вы сможете перейти к реформаторам.</div>
+                    <div class="compact-text"><strong>Внимание:</strong> Каждый последующий неправильный ответ добавит ещё +1 дополнительный вопрос!</div>`,
+                    "incorrect-feedback",
+                    () => {
+                        gameState.currentPhase = "question";
+                        showQuestion();
+                    }
+                );
+            }
+            
+            cipherInput = "";
+            saveGame();
+        };
+
+        // ================== ВОПРОСЫ ==================
+        function showQuestion() {
+            // Проверяем, не завершена ли игра
+            if (gameState.currentQuestionIndex >= gameState.totalQuestionsToAnswer) {
+                gameState.gameCompleted = true;
+                gameState.currentPhase = "results";
+                showResults();
+                return;
+            }
+            
+            // Если пул вопросов заканчивается, добавляем новые из исходного набора
+            if (gameState.currentQuestionIndex >= gameState.questionsPool.length) {
+                // Дублируем исходный пул вопросов
+                const originalPool = gameState.currentPath === "reformer" ? [...REFORMER_QUESTIONS] : [...TRADITIONAL_QUESTIONS];
+                shuffleArray(originalPool);
+                gameState.questionsPool = gameState.questionsPool.concat(originalPool);
+            }
+            
+            // Получаем текущий вопрос
+            const question = gameState.questionsPool[gameState.currentQuestionIndex];
+            
+            // Обработка вопросов с несколькими правильными ответами
+            let shuffledOptions = [...question.options];
+            let correctIndex = question.correct;
+            
+            // Для вопросов с несколькими правильными ответами (строка типа "1,2,3")
+            if (typeof correctIndex === 'string') {
+                // Оставляем варианты как есть, не перемешиваем
+            } else {
+                // Для одиночных ответов перемешиваем
+                shuffleArray(shuffledOptions);
+                // Находим новый индекс правильного ответа
+                correctIndex = shuffledOptions.indexOf(question.options[question.correct]);
+            }
+            
+            const pointsPerAnswer = gameState.currentPath === "reformer" ? 10 : 5;
+            const totalQuestions = gameState.totalQuestionsToAnswer;
+            const isPenaltyQuestion = gameState.currentQuestionIndex >= gameState.baseQuestions;
+            const questionNumber = gameState.currentQuestionIndex + 1;
+            const penaltyNumber = questionNumber - gameState.baseQuestions;
+            
+            const html = `
+                <div class="location-card compact-modal">
+                    <div class="location-icon">${gameState.currentPath === "reformer" ? "⚙️" : "🏰"}</div>
+                    <h2>${gameState.currentPath === "reformer" ? "Путь Реформатора" : "Путь Традиционалиста"}</h2>
+                    <div class="location-content">
+                        ${isPenaltyQuestion ? 
+                            `<div class="historical-note compact-text">
+                                <strong>⚠️ ДОПОЛНИТЕЛЬНЫЙ ВОПРОС ${penaltyNumber}</strong> 
+                                <span class="penalty-badge">ШТРАФ</span>
+                            </div>` : 
+                            ''}
+                        
+                        <div class="question-box">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <h3>Вопрос ${questionNumber} из ${totalQuestions}</h3>
+                                <div style="color: #ffcc00; font-weight: bold;">${pointsPerAnswer} баллов</div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${((gameState.currentQuestionIndex) / totalQuestions) * 100}%"></div>
+                            </div>
+                            <p class="compact-text"><strong>${question.question}</strong></p>
+                            <div class="choices">
+                                ${shuffledOptions.map((opt, idx) => `
+                                    <button class="choice-btn compact-text" onclick="answerQuestion(${idx}, ${typeof correctIndex === 'string' ? `'${correctIndex}'` : correctIndex})">${opt}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="historical-note compact-text">
+                            <strong>Баллы:</strong> ${pointsPerAnswer} за правильный ответ<br>
+                            <strong>Штрафные вопросы:</strong> ${gameState.penaltyQuestions} (${gameState.penaltyQuestions > 0 ? 'каждая ошибка +1 вопрос' : 'пока нет ошибок'})<br>
+                            ${gameState.currentPath === "traditional" ? 
+                                `<strong>Прогресс к переходу:</strong> ${gameState.traditionalCorrect}/3 правильных для перехода к реформаторам` : 
+                                `<strong>Внимание:</strong> 2 ошибки подряд — и вы перейдёте к традиционалистам!`}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            gameArea.innerHTML = html;
+            nextBtn.style.display = 'none';
+            updateUI();
+            saveGame();
+        }
+        
+        window.answerQuestion = function(selectedIndex, correctIndex) {
+            const question = gameState.questionsPool[gameState.currentQuestionIndex];
+            let isCorrect;
+            
+            if (typeof correctIndex === 'string') {
+                // Для вопросов с несколькими правильными ответами
+                const correctIndices = correctIndex.split(',').map(Number);
+                isCorrect = correctIndices.includes(selectedIndex);
+            } else {
+                isCorrect = selectedIndex === correctIndex;
+            }
+            
+            gameState.totalQuestions++;
+            
+            // Обновляем счёт
+            if (isCorrect) {
+                if (gameState.currentPath === "reformer") {
+                    gameState.score += 10;
+                    gameState.traditionalCorrect = 0; // Сбрасываем счётчик ошибок
+                } else {
+                    gameState.score += 5;
+                    gameState.traditionalCorrect++;
+                }
+                gameState.correctAnswers++;
+            } else {
+                // НЕПРАВИЛЬНЫЙ ОТВЕТ - добавляем штрафной вопрос КАЖДЫЙ РАЗ
+                gameState.penaltyQuestions++;
+                gameState.totalQuestionsToAnswer = gameState.baseQuestions + gameState.penaltyQuestions;
+                
+                if (gameState.currentPath === "reformer") {
+                    // Увеличиваем счётчик ошибок
+                    gameState.traditionalCorrect--;
+                    
+                    // Проверяем, не 2 ли ошибки подряд
+                    if (gameState.traditionalCorrect <= -2) {
+                        // Переход к традиционалистам
+                        gameState.currentPath = "traditional";
+                        gameState.questionsPool = [...TRADITIONAL_QUESTIONS];
+                        gameState.originalQuestionsPoolSize = gameState.questionsPool.length;
+                        shuffleArray(gameState.questionsPool);
+                        gameState.currentQuestionIndex++;
+                        gameState.traditionalCorrect = 0;
+                        // Количество вопросов остается с учетом уже накопленных штрафов
+                        
+                        // Показываем обратную связь
+                        showFeedback(
+                            "⚠️ Переход!",
+                            `<div class="compact-text">${question.comment}</div>
+                            <div class="compact-text"><strong>Две ошибки подряд! Вы переходите на путь Традиционалиста!</strong></div>
+                            <div class="compact-text">За эту ошибку добавлен <strong>+1 дополнительный вопрос</strong>.</div>
+                            <div class="compact-text">Теперь вам предстоит ответить на оставшиеся вопросы (включая ${gameState.penaltyQuestions} штрафных).</div>
+                            <div class="compact-text">Каждый правильный ответ принесёт <strong>5 баллов</strong>.</div>
+                            <div class="compact-text"><strong>3 правильных ответа подряд</strong> — возврат к реформаторам.</div>`,
+                            "incorrect-feedback",
+                            () => {
+                                gameState.currentPhase = "question";
+                                showQuestion();
+                            }
+                        );
+                        saveGame();
+                        return;
+                    }
+                } else {
+                    // На пути традиционалистов сбрасываем прогресс к переходу
+                    gameState.traditionalCorrect = 0;
+                }
+            }
+            
+            // Показываем обратную связь
+            const pointsEarned = isCorrect ? (gameState.currentPath === "reformer" ? 10 : 5) : 0;
+            const penaltyAdded = !isCorrect ? `<div class="compact-text"><strong>Добавлен +1 дополнительный вопрос!</strong></div>` : '';
+            
+            const feedbackMessage = isCorrect ? 
+                `<div class="compact-text">${question.comment}</div>
+                <div class="compact-text"><strong>Получено: +${pointsEarned} баллов</strong></div>` :
+                `<div class="compact-text">${question.comment}</div>
+                <div class="compact-text"><strong>Ответ неверен!</strong></div>
+                ${penaltyAdded}`;
+            
+            const extraInfo = gameState.currentPath === "traditional" ? 
+                `<div class="compact-text"><strong>Прогресс к переходу:</strong> ${gameState.traditionalCorrect}/3 правильных</div>` : 
+                `<div class="compact-text"><strong>Ошибок подряд:</strong> ${Math.abs(Math.min(gameState.traditionalCorrect, 0))}</div>`;
+            
+            const penaltyInfo = `<div class="compact-text"><strong>Штрафные вопросы:</strong> ${gameState.penaltyQuestions} (осталось: ${gameState.totalQuestionsToAnswer - gameState.currentQuestionIndex - 1})</div>`;
+            
+            showFeedback(
+                isCorrect ? "✅ Правильно!" : "❌ Неправильно!",
+                feedbackMessage + extraInfo + penaltyInfo + `<div class="compact-text"><strong>Всего баллов:</strong> ${gameState.score}</div>`,
+                isCorrect ? "correct-feedback" : "incorrect-feedback",
+                () => {
+                    // Проверяем переход от традиционалистов к реформаторам
+                    if (gameState.currentPath === "traditional" && gameState.traditionalCorrect >= 3) {
+                        // Переход к реформаторам
+                        gameState.currentPath = "reformer";
+                        gameState.score += 30; // Бонус за переход
+                        gameState.questionsPool = [...REFORMER_QUESTIONS];
+                        gameState.originalQuestionsPoolSize = gameState.questionsPool.length;
+                        shuffleArray(gameState.questionsPool);
+                        gameState.currentQuestionIndex++;
+                        gameState.traditionalCorrect = 0;
+                        // Количество вопросов остается с учетом штрафов, но теперь вопросы сложные
+                        
+                        showFeedback(
+                            "🎉 Переход успешен!",
+                            `<div class="compact-text">Вы правильно ответили на 3 вопроса подряд и переходите на путь Реформатора!</div>
+                            <div class="compact-text"><strong>Получено: +30 баллов за переход!</strong></div>
+                            <div class="compact-text">Теперь каждый правильный ответ принесёт <strong>10 баллов</strong>.</div>
+                            <div class="compact-text">Обратите внимание: вопросы стали сложнее!</div>
+                            <div class="compact-text">Осталось вопросов: ${gameState.totalQuestionsToAnswer - gameState.currentQuestionIndex} (включая ${gameState.penaltyQuestions} штрафных)</div>`,
+                            "correct-feedback",
+                            () => {
+                                gameState.currentPhase = "question";
+                                showQuestion();
+                            }
+                        );
+                        saveGame();
+                        return;
+                    }
+                    
+                    // Обычный переход к следующему вопросу
+                    gameState.currentQuestionIndex++;
+                    gameState.currentPhase = "question";
+                    if (gameState.currentQuestionIndex >= gameState.totalQuestionsToAnswer) {
+                        gameState.gameCompleted = true;
+                        showResults();
+                    } else {
+                        showQuestion();
+                    }
+                }
+            );
+            
+            saveGame();
+        };
+        
+        // ================== ОБРАТНАЯ СВЯЗЬ ==================
+        function showFeedback(title, message, className, callback) {
+            gameState.currentPhase = "feedback";
+            
+            const html = `
+                <div class="location-card compact-modal">
+                    <div class="location-icon">${className.includes("correct") ? "🎯" : "💡"}</div>
+                    <h2>${title}</h2>
+                    <div class="feedback-box ${className} compact-text">
+                        ${message}
+                    </div>
+                    <div class="historical-note compact-text">
+                        Нажмите "Следующий вопрос" для продолжения
+                    </div>
+                </div>
+            `;
+            
+            gameArea.innerHTML = html;
+            
+            // Настраиваем кнопку "Следующий вопрос"
+            nextBtn.style.display = 'block';
+            nextBtn.onclick = () => {
+                nextBtn.style.display = 'none';
+                callback();
+            };
+            
+            updateUI();
+            saveGame();
+        }
+        
+        // ================== РЕЗУЛЬТАТЫ ==================
+        function showResults() {
+            gameState.currentPhase = "results";
+            
+            // Рассчитываем максимально возможный балл
+            let maxPossibleScore;
+            // Базовые 10 вопросов × 10 баллов (для реформатора)
+            maxPossibleScore = 100; // 10 × 10
+            
+            // Добавляем возможные бонусы
+            maxPossibleScore += 20; // За правильный шифр
+            maxPossibleScore += 30; // За переход от традиционалистов
+            
+            // Штрафные вопросы тоже дают возможность заработать баллы
+            // Максимум для штрафных: количество штрафов × 10 баллов
+            maxPossibleScore += gameState.penaltyQuestions * 10;
+            
+            const percentage = Math.min(Math.round((gameState.score / maxPossibleScore) * 100), 100);
+            
+            // Рассчитываем процент правильных ответов
+            const correctPercentage = gameState.totalQuestions > 0 
+                ? Math.round((gameState.correctAnswers / gameState.totalQuestions) * 100) 
+                : 0;
+            
+            // Определяем оценку и историческое резюме
+            let grade, comment, historicalSummary, rank;
+            
+            if (percentage >= 90) {
+                grade = "5 (Отлично)";
+                rank = "Генерал-фельдмаршал";
+                comment = "Вы блестяще разбираетесь в эпохе Петра I! Вы мыслите как настоящий реформатор.";
+                historicalSummary = "Ваш результат сравним с достижениями самого Петра Великого. Вы понимаете суть его преобразований и их значение для России. Как и Пётр, вы не боитесь трудностей и способны преодолевать любые препятствия (штрафные вопросы).";
+            } else if (percentage >= 70) {
+                grade = "4 (Хорошо)";
+                rank = "Тайный советник";
+                comment = "Хороший результат! Вы хорошо знаете петровскую эпоху и справились со штрафными вопросами.";
+                historicalSummary = "Вы усвоили ключевые уроки петровских реформ. Как и многие сподвижники Петра, вы демонстрируете хорошее понимание государственных задач. Помните, что упорство в учении — залог успеха, как в карьере петровского чиновника.";
+            } else if (percentage >= 50) {
+                grade = "3 (Удовлетворительно)";
+                rank = "Коллежский асессор";
+                comment = "Удовлетворительный результат. Штрафные вопросы добавили сложности, но вы справились.";
+                historicalSummary = "Эпоха Петра I была временем испытаний для России, а штрафные вопросы стали испытанием для вас. Как и Россия после реформ, вы завершили путь, преодолев трудности. Главное — извлекать уроки из ошибок, как это делал Пётр после поражения под Нарвой.";
+            } else {
+                grade = "2 (Неудовлетворительно)";
+                rank = "Коллежский регистратор";
+                comment = "Вам стоит повторить тему петровских преобразований. Штрафные вопросы показали пробелы в знаниях.";
+                historicalSummary = "Как и Россия в начале правления Петра, вы столкнулись с трудностями. Штрафные вопросы — это ваша «Нарва», после которой нужно «перевооружиться» знаниями. Повторите ключевые реформы и события — это поможет в будущем.";
+            }
+            
+            const html = `
+                <div class="results-container compact-modal">
+                    <div class="location-icon">🏆</div>
+                    <h2 class="results-title">Игра завершена!</h2>
+                    
+                    <div class="results-score">${gameState.score} баллов</div>
+                    <div class="results-percentage">${percentage}% от максимального результата</div>
+                    <div class="compact-text">Оценка: <strong>${grade}</strong></div>
+                    <div class="compact-text">Присвоен чин по Табели о рангах: <strong>${rank}</strong></div>
+                    
+                    <div class="results-comment">
+                        <p><strong>${comment}</strong></p>
+                        <p>Правильных ответов: ${gameState.correctAnswers} из ${gameState.totalQuestions}</p>
+                        <p>Процент правильных ответов: <strong>${correctPercentage}%</strong></p>
+                        <p>Штрафных вопросов: ${gameState.penaltyQuestions}</p>
+                        <p>Финальный путь: <strong>${gameState.currentPath === "reformer" ? "Реформатор" : "Традиционалист"}</strong></p>
+                    </div>
+                    
+                    <div class="historical-summary compact-text">
+                        <h3>Историческое резюме:</h3>
+                        <p>${historicalSummary}</p>
+                        <p>Эпоха Петра I (1689-1725) — время коренных преобразований России. Пётр провёл реформы во всех сферах жизни:</p>
+                        <ol>
+                            <li><strong>Военная реформа:</strong> создание регулярной армии и флота, рекрутская повинность</li>
+                            <li><strong>Государственное управление:</strong> Сенат, коллегии, Табель о рангах (1722)</li>
+                            <li><strong>Экономика:</strong> развитие мануфактур, политика меркантилизма, подушная подать</li>
+                            <li><strong>Культура:</strong> ассамблеи, гражданский шрифт, Академия наук (1724)</li>
+                            <li><strong>Церковь:</strong> упразднение патриаршества, создание Синода (1721)</li>
+                        </ol>
+                        <p>Итоги: Россия стала империей (1721), получила выход к Балтийскому морю, укрепила международный авторитет, но реформы легли тяжёлым бременем на народ.</p>
+                    </div>
+                    
+                    <div class="certificate-container">
+                        <div class="certificate-title">СЕРТИФИКАТ ОБ ОКОНЧАНИИ КВЕСТА</div>
+                        <div class="certificate-text">
+                            Настоящий сертификат удостоверяет, что <strong>${gameState.playerName}</strong><br>
+                            успешно завершил(а) образовательный квест<br>
+                            <strong>«Эпоха Петра Великого — Выбор пути»</strong><br>
+                            и проявил(а) знания истории России начала XVIII века
+                        </div>
+                        <div class="certificate-score">
+                            Набрано баллов: ${gameState.score}
+                        </div>
+                        <div class="certificate-percentage">
+                            Правильно выполнено заданий: <strong>${correctPercentage}%</strong>
+                        </div>
+                        <div class="certificate-details">
+                            • Присвоен чин: ${rank}<br>
+                            • Правильных ответов: ${gameState.correctAnswers} из ${gameState.totalQuestions}<br>
+                            • Штрафные вопросы: ${gameState.penaltyQuestions}<br>
+                            • Финальный путь: ${gameState.currentPath === "reformer" ? "Реформатор" : "Традиционалист"}<br>
+                            • Дата прохождения: ${new Date().toLocaleDateString('ru-RU')}
+                        </div>
+                        <div>
+                            <button class="save-certificate-btn" onclick="saveCertificate()">💾 Сохранить сертификат</button>
+                            <button class="save-certificate-btn" onclick="shareResults()">📤 Поделиться результатом</button>
+                        </div>
+                    </div>
+                    
+                    <button class="restart-btn" onclick="restartGame()">🔄 Начать новую игру</button>
+                </div>
+            `;
+            
+            gameArea.innerHTML = html;
+            nextBtn.style.display = 'none';
+            updateUI();
+            
+            // Отмечаем игру как завершённую
+            gameState.gameCompleted = true;
+            saveGame();
+        }
+        
+        // ================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ==================
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function saveGame() {
+            localStorage.setItem("peterEraGame", JSON.stringify(gameState));
+        }
+        
+        window.restartGame = function() {
+            if (confirm("Начать новую игру? Текущий прогресс будет потерян.")) {
+                localStorage.removeItem("peterEraGame");
+                resetGame();
+                showCipherScreen();
+            }
+        };
+        
+        window.saveCertificate = function() {
+            const correctPercentage = gameState.totalQuestions > 0 
+                ? Math.round((gameState.correctAnswers / gameState.totalQuestions) * 100) 
+                : 0;
+            
+            let rank;
+            if (gameState.score >= 90) rank = "Генерал-фельдмаршал";
+            else if (gameState.score >= 70) rank = "Тайный советник";
+            else if (gameState.score >= 50) rank = "Коллежский асессор";
+            else rank = "Коллежский регистратор";
+                
+            const certificateContent = `
+СЕРТИФИКАТ ОБ ОКОНЧАНИИ КВЕСТА
+
+Удостоверяем, что ${gameState.playerName}
+успешно завершил(а) образовательный квест
+«Эпоха Петра Великого — Выбор пути»
+и проявил(а) знания истории России начала XVIII века
+
+Набрано баллов: ${gameState.score}
+Правильно выполнено заданий: ${correctPercentage}%
+Присвоен чин по Табели о рангах: ${rank}
+Правильных ответов: ${gameState.correctAnswers} из ${gameState.totalQuestions}
+Штрафные вопросы: ${gameState.penaltyQuestions}
+Финальный путь: ${gameState.currentPath === "reformer" ? "Реформатор" : "Традиционалист"}
+
+Дата прохождения: ${new Date().toLocaleDateString('ru-RU')}
+
+Образовательный квест для 8 класса
+Тема: Россия в эпоху преобразований Петра I
+            `;
+            
+            const blob = new Blob([certificateContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Сертификат_Петр_I_${gameState.playerName}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert("Сертификат сохранён!");
+        };
+        
+        window.shareResults = function() {
+            const correctPercentage = gameState.totalQuestions > 0 
+                ? Math.round((gameState.correctAnswers / gameState.totalQuestions) * 100) 
+                : 0;
+                
+            let rank;
+            if (gameState.score >= 90) rank = "Генерал-фельдмаршал";
+            else if (gameState.score >= 70) rank = "Тайный советник";
+            else if (gameState.score >= 50) rank = "Коллежский асессор";
+            else rank = "Коллежский регистратор";
+                
+            const shareText = `Я только что завершил(а) квест "Эпоха Петра Великого"! Набрал(а) ${gameState.score} баллов, получил(а) чин ${rank}! Проверь свои знания истории России начала XVIII века!`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Эпоха Петра Великого — Выбор пути',
+                    text: shareText,
+                    url: window.location.href
+                })
+                .catch(err => console.log('Ошибка sharing:', err));
+            } else {
+                // Копируем в буфер обмена
+                navigator.clipboard.writeText(shareText + '\n' + window.location.href)
+                    .then(() => alert('Текст для публикации скопирован в буфер обмена!'))
+                    .catch(err => console.log('Ошибка копирования:', err));
+            }
+        };
+        
+        // ================== ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ ==================
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
